@@ -1,0 +1,29 @@
+<mujoco model="dynamixel_sysid">
+    <compiler angle="radian"/>
+    <option integrator="implicitfast" timestep="0.001"/>
+
+    <default>
+        <joint damping="0.1" frictionloss="0.01" armature="0.01"/>
+        <motor gear="1" ctrllimited="true" ctrlrange="-1000 1000"/>
+    </default>
+
+    <worldbody>
+        <light pos="0 0 1"/>
+        <!-- Fixed base -->
+        <body name="base" pos="0 0 0">
+            <geom type="cylinder" size="0.05 0.05" rgba="0.5 0.5 0.5 1"/>
+            
+            <!-- Motor rotor/load -->
+            <body name="load" pos="0 0 0.1">
+                <!-- Free 1D joint to be identified -->
+                <joint name="motor_joint" type="hinge" axis="0 0 1"/>
+                <geom type="box" size="0.01 0.1 0.01" rgba="0.8 0.2 0.2 1" mass="0.05"/>
+            </body>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <!-- The motor acts on the motor_joint -->
+        <motor name="motor_actuator" joint="motor_joint"/>
+    </actuator>
+</mujoco>

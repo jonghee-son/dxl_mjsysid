@@ -1,0 +1,44 @@
+{
+  "hardware": {
+    "serial_port": "/dev/ttyUSB0",
+    "baudrate": 3000000,
+    "motor_id": 1,
+    "protocol_version": 2.0
+  },
+  "control_addresses": {
+    "torque_enable": 64,
+    "operating_mode": 11,
+    "goal_current": 102,
+    "present_current": 126,
+    "present_velocity": 128,
+    "present_position": 132
+  },
+  "control_lengths": {
+    "torque_enable": 1,
+    "operating_mode": 1,
+    "goal_current": 2,
+    "present_current": 2,
+    "present_velocity": 4,
+    "present_position": 4
+  },
+  "modes": {
+    "current_control_mode": 0
+  },
+  "excitation": {
+    "sample_rate_hz": 1000,
+    "low_freq": {
+      "f_min": 0.1,
+      "f_max": 5.0,
+      "num_components": 20,
+      "duration_sec": 30,
+      "max_current_ma": 200
+    },
+    "high_freq": {
+      "f_min": 5.0,
+      "f_max": 50.0,
+      "num_components": 45,
+      "duration_sec": 10,
+      "max_current_ma": 300
+    }
+  }
+}
